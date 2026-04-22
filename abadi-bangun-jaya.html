@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abadi Bangun Jaya – Jasa Konstruksi Bandung</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8500A;
+    --orange-dark: #C03E00;
+    --orange-light: #FF6B2B;
+    --navy: #1A2744;
+    --navy-mid: #243358;
+    --cream: #FFF8F2;
+    --gray-light: #F5F5F0;
+    --gray: #888;
+    --text: #1A1A1A;
+    --white: #FFFFFF;
+    --gold: #D4920A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--orange);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg { width: 22px; height: 22px; }
+
+  .logo-text { line-height: 1.1; }
+  .logo-text strong {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .logo-text span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  nav { display: flex; gap: 4px; }
+  nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  nav a:hover { color: var(--white); background: rgba(255,255,255,0.1); }
+
+  .cta-header {
+    background: var(--orange);
+    color: var(--white) !important;
+    font-weight: 600;
+    border-radius: 6px !important;
+  }
+  .cta-header:hover { background: var(--orange-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 20px 100px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,0.015) 0px,
+        rgba(255,255,255,0.015) 1px,
+        transparent 1px,
+        transparent 30px
+      );
+  }
+
+  .hero-accent {
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(232,80,10,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,80,10,0.18);
+    border: 1px solid rgba(232,80,10,0.4);
+    color: #FF8F5C;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(36px, 7vw, 68px);
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  h1 span { color: var(--orange-light); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    color: var(--orange-light);
+    font-weight: 700;
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.15);
+    align-self: stretch;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+
+  .section-heading {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(26px, 4vw, 38px);
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--gray);
+    margin-bottom: 40px;
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  /* ── UPAH HARIAN CARDS ── */
+  .upah-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .upah-card {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 26px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .upah-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 0 0 12px 12px;
+  }
+
+  .upah-card.paket {
+    background: linear-gradient(135deg, var(--orange-dark), var(--orange));
+    grid-column: span 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .upah-card.paket::after { background: rgba(255,255,255,0.3); }
+
+  .upah-role {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+  }
+
+  .upah-price {
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .upah-price small {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .upah-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 8px;
+  }
+
+  .paket-info { flex: 1; }
+  .paket-badge {
+    background: rgba(255,255,255,0.2);
+    color: var(--white);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  /* ── PRICE TABLE ── */
+  .price-block {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    margin-bottom: 28px;
+  }
+
+  .price-block-header {
+    background: var(--navy);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .price-block-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--orange);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .price-block-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    color: var(--white);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .price-block-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 1px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    background: #F8F4EE;
+  }
+
+  thead th {
+    padding: 12px 20px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-align: left;
+    font-weight: 600;
+  }
+
+  thead th:last-child { text-align: right; }
+
+  tbody tr {
+    border-bottom: 1px solid #F0EDE8;
+    transition: background 0.15s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #FFF5EF; }
+
+  td {
+    padding: 14px 20px;
+    font-size: 14.5px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  td:last-child {
+    text-align: right;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--orange-dark);
+  }
+
+  .td-note {
+    font-size: 11.5px;
+    color: var(--gray);
+    display: block;
+    margin-top: 2px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+  }
+
+  .badge-tag {
+    display: inline-block;
+    background: #FFF0E8;
+    color: var(--orange-dark);
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+  }
+
+  .badge-tag.popular {
+    background: #FFF0E8;
+    color: var(--orange-dark);
+  }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    background: #EEF3FF;
+    border-left: 4px solid #3B69D4;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13.5px;
+    color: #2A3E7A;
+    line-height: 1.6;
+  }
+
+  .info-box strong { font-weight: 600; }
+
+  .warn-box {
+    background: #FFF8ED;
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13.5px;
+    color: #7A5A00;
+    line-height: 1.6;
+  }
+
+  /* ── LAYANAN SECTION ── */
+  .layanan-bg { background: var(--gray-light); }
+
+  .layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .layanan-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .layanan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .layanan-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .layanan-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .layanan-desc {
+    font-size: 12.5px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.02) 0px,
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+  }
+
+  .cta-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 70px 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .cta-inner h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 5vw, 46px);
+    color: var(--white);
+    margin-bottom: 14px;
+    line-height: 1.1;
+  }
+
+  .cta-inner p {
+    color: rgba(255,255,255,0.6);
+    font-size: 16px;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: var(--white);
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  }
+
+  .btn-wa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  }
+
+  .btn-wa svg { width: 24px; height: 24px; }
+
+  .cta-contact-info {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .cta-contact-item {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cta-contact-item a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0E1729;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  footer strong { color: rgba(255,255,255,0.6); }
+
+  /* ── NOTE ASTERISK ── */
+  .note-asterisk {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .upah-grid { grid-template-columns: 1fr; }
+    .upah-card.paket {
+      grid-column: span 1;
+      flex-direction: column;
+      text-align: center;
+    }
+    .hero-stats { gap: 20px; }
+    .stat-divider { display: none; }
+    thead th:nth-child(2), td:nth-child(2) { display: none; }
+  }
+
+  /* Scroll animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="white">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22" stroke="white" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <strong>ABADI BANGUN JAYA</strong>
+        <span>Jasa Konstruksi Bandung</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#harga">Daftar Harga</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#kontak" class="cta-header">Hubungi Kami</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-accent"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Bandung & Sekitarnya ✦</div>
+    <h1>HARGA JASA<br><span>KONSTRUKSI</span><br>TRANSPARAN</h1>
+    <p class="hero-sub">Referensi harga pekerjaan bangunan menengah wilayah Bandung 2025. Tidak ada biaya tersembunyi — semua tercantum jelas di sini.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">Sejak '25</span>
+        <span class="stat-label">Berdiri</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">Bandung</span>
+        <span class="stat-label">Area Layanan</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">Garansi</span>
+        <span class="stat-label">Kualitas Kerja</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPAH HARIAN -->
+<section id="harga">
+  <div class="section">
+    <p class="section-title">Upah Tenaga Kerja</p>
+    <h2 class="section-heading">Tarif Harian & Paket</h2>
+    <p class="section-desc">Tarif tukang dan kenek harian berlaku per orang per hari kerja (±8 jam). Belum termasuk material.</p>
+
+    <div class="upah-grid fade-in">
+      <div class="upah-card">
+        <p class="upah-role">🔨 Tukang</p>
+        <div class="upah-price">Rp 230<small>rb/hari</small></div>
+        <p class="upah-note">Tukang batu, tukang besi, tukang kayu, tukang cat & finishing</p>
+      </div>
+      <div class="upah-card">
+        <p class="upah-role">🧱 Kenek / Pembantu</p>
+        <div class="upah-price">Rp 165<small>rb/hari</small></div>
+        <p class="upah-note">Pembantu tukang — angkut material, campur adukan, dll.</p>
+      </div>
+      <div class="upah-card" style="border-color: var(--gold);">
+        <p class="upah-role">👷 Mandor</p>
+        <div class="upah-price">Rp 300<small>rb/hari</small></div>
+        <p class="upah-note">Kepala pengawas lapangan — atur pembagian kerja & kontrol kualitas</p>
+      </div>
+      <div class="upah-card paket">
+        <div class="paket-info">
+          <span class="paket-badge">⭐ Paket Hemat</span>
+          <p class="upah-role" style="color:rgba(255,255,255,0.7)">Paket 1 Tukang + 1 Kenek</p>
+          <div class="upah-price" style="font-size:42px;">Rp 350<small>rb/hari</small></div>
+        </div>
+        <div style="text-align:right;">
+          <p style="color:rgba(255,255,255,0.7); font-size:14px; line-height:1.5;">Hemat <strong style="color:white">Rp 45.000</strong> dibanding<br>bayar terpisah (Rp 395rb)</p>
+          <p style="color:rgba(255,255,255,0.5); font-size:12px; margin-top:8px;">Termasuk alat dasar • Per hari kerja</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>📋 Catatan:</strong> Harga di atas adalah upah tenaga saja. Material bangunan dihitung terpisah sesuai kebutuhan proyek. Untuk proyek borongan penuh (tenaga + material), silakan konsultasikan ke kami untuk mendapatkan RAB yang akurat.
+    </div>
+  </div>
+</section>
+
+<!-- HARGA PEKERJAAN -->
+<div style="background: var(--gray-light);">
+<div class="section fade-in">
+  <p class="section-title">Daftar Harga Pekerjaan</p>
+  <h2 class="section-heading">Harga Borongan per m²</h2>
+  <p class="section-desc">Estimasi harga menengah wilayah Bandung 2025. Termasuk upah tukang, belum termasuk material kecuali disebutkan.</p>
+
+  <!-- WATERPROOFING -->
+  <div class="price-block">
+    <div class="price-block-header">
+      <div class="price-block-icon">💧</div>
+      <div>
+        <div class="price-block-title">Waterproofing / Anti Bocor</div>
+        <div class="price-block-sub">AquaProof, Membrane, Coating — dak beton, atap, kamar mandi</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Jenis Pekerjaan</th>
+          <th>Keterangan</th>
+          <th>Harga</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            AquaProof / Coating Akrilik
+            <span class="badge-tag popular">Paling Umum</span>
+            <span class="td-note">Aplikasi kuas/roll 2–3 lapis, cocok dak beton & kamar mandi</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 35.000 – 50.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            AquaProof + Material Termasuk
+            <span class="td-note">Material AquaProof 5kg (≈25m²) + jasa pasang, 2 lapisan</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Tenaga + material</td>
+          <td>Rp 75.000 – 110.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Coating Waterproofing (Paket Lengkap)
+            <span class="td-note">Polimer/semen, termasuk screed tipis & material, bergaransi</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Paket jasa + bahan</td>
+          <td>Rp 110.000 – 150.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Membrane Bakar
+            <span class="td-note">Bitumen granule/sand, cocok dak terbuka luas ≥100m²</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Tenaga saja</td>
+          <td>Rp 65.000 – 75.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Membrane Bakar + Material
+            <span class="td-note">Paket lengkap termasuk membran & jasa pasang aplikator ahli</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Paket jasa + bahan</td>
+          <td>Rp 100.000 – 150.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Injeksi Beton / Grouting
+            <span class="td-note">Untuk retak aktif, basement, atau dinding yang sudah merembes</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Per titik / m²</td>
+          <td>Rp 150.000 – 250.000/m²</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CAT -->
+  <div class="price-block">
+    <div class="price-block-header">
+      <div class="price-block-icon">🎨</div>
+      <div>
+        <div class="price-block-title">Pengecatan Dinding & Plafon</div>
+        <div class="price-block-sub">Interior, eksterior, plafon — harga upah tenaga & paket dengan bahan</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Jenis Pekerjaan</th>
+          <th>Keterangan</th>
+          <th>Harga</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Cat Dinding Interior (Upah Saja)
+            <span class="badge-tag popular">Paling Umum</span>
+            <span class="td-note">Pengecatan ulang, dinding baru, 2 lapis cat interior standar</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 18.000 – 25.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Cat Dinding Eksterior (Upah Saja)
+            <span class="td-note">Tembok luar, weathershield, lebih kompleks karena akses ketinggian</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 21.000 – 30.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Cat Interior + Material Standar
+            <span class="td-note">Catylac / Avitex / Dulux standard termasuk plamur & cat 2 lapis</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Tenaga + material</td>
+          <td>Rp 30.000 – 40.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Cat Eksterior + Material (Weathershield)
+            <span class="td-note">Dulux Weathershield / Mowilex Weathercoat, tahan cuaca</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Tenaga + material</td>
+          <td>Rp 40.000 – 55.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Cat Plafon (Upah Saja)
+            <span class="td-note">Gypsum atau triplek, cat putih 2 lapis</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 15.000 – 22.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Pengerokan Cat Lama
+            <span class="td-note">Sebelum pengecatan ulang, jika cat mengelupas/retak parah</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 18.000 – 22.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Cat Besi / Pagar / Kanopi
+            <span class="td-note">Meni + cat besi 2 lapis, termasuk amplas dan bersih</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 40.000 – 70.000/m²</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PASANGAN DINDING -->
+  <div class="price-block">
+    <div class="price-block-header">
+      <div class="price-block-icon">🧱</div>
+      <div>
+        <div class="price-block-title">Pasangan Dinding & Plesteran</div>
+        <div class="price-block-sub">Bata merah, hebel, plesteran, acian — upah tenaga borongan</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Jenis Pekerjaan</th>
+          <th>Keterangan</th>
+          <th>Harga</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Pasang Bata Merah
+            <span class="td-note">Per m² dinding terpasang, upah tenaga saja</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 30.000 – 45.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Pasang Bata Hebel / AAC
+            <span class="td-note">Lebih ringan dan cepat, menggunakan mortar khusus hebel</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 35.000 – 50.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Plesteran Dinding
+            <span class="badge-tag popular">Umum</span>
+            <span class="td-note">1:4 semen-pasir, ketebalan ±2cm, upah tenaga</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 35.000 – 50.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Acian / Finishing Halus
+            <span class="td-note">Semen putih atau PC, hasil permukaan siap cat</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 30.000 – 40.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Plester + Aci (Paket)
+            <span class="badge-tag popular">Direkomendasikan</span>
+            <span class="td-note">Plesteran + finishing aci, siap cat, upah saja</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 65.000 – 75.000/m²</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- KERAMIK & LANTAI -->
+  <div class="price-block">
+    <div class="price-block-header">
+      <div class="price-block-icon">🏠</div>
+      <div>
+        <div class="price-block-title">Keramik & Lantai</div>
+        <div class="price-block-sub">Pemasangan keramik lantai, dinding, dan granit — upah tenaga</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Jenis Pekerjaan</th>
+          <th>Keterangan</th>
+          <th>Harga</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Pasang Keramik Lantai
+            <span class="badge-tag popular">Paling Umum</span>
+            <span class="td-note">Ukuran standar 40×40 atau 60×60, pola lurus</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 50.000 – 70.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Pasang Keramik Dinding (KM/WC)
+            <span class="td-note">Lebih sulit dari lantai, pakai nat semen warna</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 60.000 – 80.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Pasang Granit / Homogeneous Tile
+            <span class="td-note">Ukuran 60×60 ke atas, bahan berat, presisi tinggi</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 70.000 – 100.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Bongkar Keramik Lama
+            <span class="td-note">Termasuk buang sisa, sebelum pasang keramik baru</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 30.000 – 45.000/m²</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PLAFON -->
+  <div class="price-block">
+    <div class="price-block-header">
+      <div class="price-block-icon">📐</div>
+      <div>
+        <div class="price-block-title">Plafon</div>
+        <div class="price-block-sub">Gypsum, GRC, PVC, triplek — upah pasang</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Jenis Pekerjaan</th>
+          <th>Keterangan</th>
+          <th>Harga</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Pasang Plafon Gypsum
+            <span class="badge-tag popular">Paling Umum</span>
+            <span class="td-note">Rangka hollow galvanis + board gypsum 9mm, upah saja</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 60.000 – 80.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Pasang Plafon Gypsum + Material
+            <span class="td-note">Termasuk rangka hollow, board, sekrup, compound</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Tenaga + material</td>
+          <td>Rp 120.000 – 160.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Pasang Plafon PVC
+            <span class="td-note">Rangka kayu/hollow + panel PVC, mudah dibersihkan</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 50.000 – 70.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Pasang Plafon GRC Board
+            <span class="td-note">Cocok eksterior/garasi, tahan air dan rayap</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Upah tenaga saja</td>
+          <td>Rp 55.000 – 75.000/m²</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INSTALASI -->
+  <div class="price-block">
+    <div class="price-block-header">
+      <div class="price-block-icon">⚡</div>
+      <div>
+        <div class="price-block-title">Instalasi Listrik & Plumbing</div>
+        <div class="price-block-sub">Titik listrik, pipa air, sanitasi</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Jenis Pekerjaan</th>
+          <th>Keterangan</th>
+          <th>Harga</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Instalasi Titik Listrik
+            <span class="badge-tag popular">Per Titik</span>
+            <span class="td-note">Saklar, stop kontak, atau titik lampu — sudah termasuk kabel & inbow</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Per titik</td>
+          <td>Rp 200.000 – 350.000/titik</td>
+        </tr>
+        <tr>
+          <td>
+            Pasang Pipa Air Bersih
+            <span class="td-note">PVC ½" atau ¾", termasuk fitting, upah saja</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Per meter lari</td>
+          <td>Rp 30.000 – 50.000/m'</td>
+        </tr>
+        <tr>
+          <td>
+            Pasang Pipa Air Kotor / Drainase
+            <span class="td-note">PVC 3" atau 4", termasuk fitting dan kemiringan</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Per meter lari</td>
+          <td>Rp 40.000 – 60.000/m'</td>
+        </tr>
+        <tr>
+          <td>
+            Pasang Kloset Duduk / Jongkok
+            <span class="td-note">Termasuk instalasi pipa, konektor, dan sealant</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Per unit</td>
+          <td>Rp 250.000 – 450.000/unit</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- BORONGAN RUMAH -->
+  <div class="price-block">
+    <div class="price-block-header">
+      <div class="price-block-icon">🏗️</div>
+      <div>
+        <div class="price-block-title">Borongan Bangunan Penuh</div>
+        <div class="price-block-sub">Bangun baru atau renovasi total — sistem terima kunci</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Tipe Bangunan</th>
+          <th>Keterangan</th>
+          <th>Harga</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Borongan Tenaga Saja
+            <span class="td-note">Upah semua tukang, tidak termasuk material apapun</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Per m² bangunan</td>
+          <td>Rp 800.000 – 1.200.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Rumah Standar (Tenaga + Material)
+            <span class="badge-tag popular">Paling Umum</span>
+            <span class="td-note">Spesifikasi menengah — bata merah, atap genteng, keramik standar</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Per m² bangunan</td>
+          <td>Rp 3.500.000 – 4.500.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Rumah Menengah Atas
+            <span class="td-note">Material lebih baik — granit, plafon gypsum, pintu panel, cat premium</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Per m² bangunan</td>
+          <td>Rp 4.500.000 – 5.500.000/m²</td>
+        </tr>
+        <tr>
+          <td>
+            Renovasi Ringan – Sedang
+            <span class="td-note">Tambah partisi, renovasi KM/WC, perbaikan atap, dll.</span>
+          </td>
+          <td style="font-size:13px; color:var(--gray);">Per item / m²</td>
+          <td>Konsultasi</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn-box">
+    ⚠️ <strong>Perhatian:</strong> Semua harga di atas adalah estimasi menengah Bandung 2025 berdasarkan data pasar terkini. Harga aktual bisa berbeda tergantung volume pekerjaan, kondisi lokasi, spesifikasi material, dan aksesibilitas. <strong>Hubungi kami untuk survey & RAB gratis</strong> sebelum memulai proyek.
+  </div>
+
+  <p class="note-asterisk">* Harga tidak termasuk pajak. Harga material dapat berubah mengikuti harga pasar. Untuk proyek &gt; 50m² biasanya ada diskon khusus.</p>
+</div>
+</div>
+
+<!-- LAYANAN -->
+<section id="layanan" class="layanan-bg">
+  <div class="section">
+    <p class="section-title">Layanan Kami</p>
+    <h2 class="section-heading">Semua Jenis Pekerjaan Konstruksi</h2>
+    <p class="section-desc">Kami siap mengerjakan berbagai pekerjaan bangunan, dari renovasi kecil hingga bangun baru.</p>
+    <div class="layanan-grid fade-in">
+      <div class="layanan-card">
+        <span class="layanan-icon">💧</span>
+        <div class="layanan-name">Waterproofing</div>
+        <div class="layanan-desc">Anti bocor dak, kamar mandi, basement, dan atap</div>
+      </div>
+      <div class="layanan-card">
+        <span class="layanan-icon">🎨</span>
+        <div class="layanan-name">Pengecatan</div>
+        <div class="layanan-desc">Interior, eksterior, plafon, besi, dan pagar</div>
+      </div>
+      <div class="layanan-card">
+        <span class="layanan-icon">🧱</span>
+        <div class="layanan-name">Pasangan & Plester</div>
+        <div class="layanan-desc">Bata merah, hebel, plesteran, dan acian</div>
+      </div>
+      <div class="layanan-card">
+        <span class="layanan-icon">🏠</span>
+        <div class="layanan-name">Keramik & Lantai</div>
+        <div class="layanan-desc">Pemasangan keramik, granit, dan homogeneous tile</div>
+      </div>
+      <div class="layanan-card">
+        <span class="layanan-icon">📐</span>
+        <div class="layanan-name">Plafon</div>
+        <div class="layanan-desc">Gypsum, PVC, GRC board, dan triplek</div>
+      </div>
+      <div class="layanan-card">
+        <span class="layanan-icon">⚡</span>
+        <div class="layanan-name">Listrik & Plumbing</div>
+        <div class="layanan-desc">Instalasi titik listrik, pipa air, dan sanitasi</div>
+      </div>
+      <div class="layanan-card">
+        <span class="layanan-icon">🏗️</span>
+        <div class="layanan-name">Bangun Baru</div>
+        <div class="layanan-desc">Borongan penuh, sistem terima kunci</div>
+      </div>
+      <div class="layanan-card">
+        <span class="layanan-icon">🔧</span>
+        <div class="layanan-name">Renovasi</div>
+        <div class="layanan-desc">Renovasi rumah, perbaikan bocor, dan pekerjaan khusus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="kontak" class="cta-section">
+  <div class="cta-inner">
+    <h2>MINTA PENAWARAN<br>GRATIS SEKARANG</h2>
+    <p>Ceritakan kebutuhan proyek Anda. Kami lakukan survey lokasi gratis dan siapkan RAB detail tanpa biaya tambahan.</p>
+    <a href="https://wa.me/6285156379728?text=Halo%20Abadi%20Bangun%20Jaya%2C%20saya%20ingin%20konsultasi%20dan%20minta%20penawaran%20pekerjaan%20konstruksi" class="btn-wa" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat WhatsApp
+    </a>
+    <div class="cta-contact-info">
+      <div class="cta-contact-item">
+        📍 Jl. Nyengseret Gg. Rasdan 6.52/94, Astanaanyar, Bandung
+      </div>
+      <div class="cta-contact-item">
+        💬 <a href="https://wa.me/6285156379728">0851-5637-9728</a>
+      </div>
+      <div class="cta-contact-item">
+        📘 <a href="https://www.facebook.com/AalAlimudin" target="_blank">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Abadi Bangun Jaya</strong> · Jasa Konstruksi & Renovasi Bandung · Buka Januari 2025</p>
+  <p style="margin-top:6px;">Harga bersifat estimasi dan dapat berubah. Hubungi kami untuk penawaran resmi.</p>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
